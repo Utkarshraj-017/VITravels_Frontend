@@ -96,7 +96,7 @@ export default function RidesList() {
   );
 }
 
-function CreateRideDialog() {
+export function CreateRideDialog() {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
