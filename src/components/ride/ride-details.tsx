@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { useCurrentUser } from "@/hooks/use-current-user";
-import type { ride } from "@/types/ride";
+import { type ride, rideLabel } from "@/types/ride";
 
 const API = process.env.NEXT_PUBLIC_BACKEND_API;
 
@@ -119,9 +119,9 @@ export default function RideDetails({ rideId }: { rideId: string }) {
         <div className="rounded-3xl bg-linear-to-br from-ride-gradient-from via-ride-gradient-via to-ride-gradient-to p-6 text-ride-accent-foreground">
           <p className="text-right text-xs capitalize">{data.status} ride</p>
           <div className="mt-10 flex items-center justify-between gap-3 font-heading2 text-2xl font-semibold">
-            <h1>{data.from}</h1>
+            <h1>{rideLabel(data.from)}</h1>
             <ArrowRight className="size-6 shrink-0" />
-            <h1 className="text-right">{data.destination}</h1>
+            <h1 className="text-right">{rideLabel(data.destination)}</h1>
           </div>
         </div>
 
